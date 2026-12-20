@@ -9,26 +9,26 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/markdown-remark": "^7.3.1",
-    "@astrojs/mdx": "^8.0.1",
-    "@astrojs/rss": "^4.0.19",
-    "@astrojs/sitemap": "^3.7.4",
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@astrojs/mdx": "^8.2.0",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
     "@tailwindcss/typography": "^0.5.20",
-    "@tailwindcss/vite": "^4.3.3",
-    "astro": "^7.3.3",
-    "astro-og-canvas": "^0.13.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.2",
+    "astro-og-canvas": "^0.13.3",
     "rehype-autolink-headings": "^7.1.0",
     "rehype-katex": "^7.0.1",
     "rehype-slug": "^6.0.0",
     "remark-math": "^6.0.0",
-    "sharp": "^0.35.4",
-    "tailwindcss": "^4.3.3"
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.10",
-    "pagefind": "^1.5.2",
-    "prettier": "^3.9.8",
-    "prettier-plugin-astro": "^1.0.1",
+    "@astrojs/check": "^0.9.12",
+    "pagefind": "^1.6.0",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
     "typescript": "^6.0.3"
   }
 }
