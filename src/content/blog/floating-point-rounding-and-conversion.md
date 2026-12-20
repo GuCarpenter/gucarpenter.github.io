@@ -31,7 +31,7 @@ The first two are round-to-nearest modes and the last three are directed. The de
 
 ### Rounding Error
 
-The choice of rounding mode sets the size of the rounding error. Reusing the notation of [浮点数的表示](https://gucarpenter.github.io/blog/floating-point-representation/): $n$ is the number of fraction bits, $t=n+1$ is the number of significant bits, and $E$ is the decoded exponent.
+The choice of rounding mode sets the size of the rounding error. Reusing the notation of [Floating-Point Representation](/blog/floating-point-representation/): $n$ is the number of fraction bits, $t=n+1$ is the number of significant bits, and $E$ is the decoded exponent.
 
 For round-to-nearest the result is within half an ulp of the exact value. Inside a binade $|x|\in[2^{E},2^{E+1})$ the grid spacing is $\operatorname{ulp}(x)=2^{E-n}$, so
 
@@ -112,7 +112,7 @@ Three lossy conversions follow from this:
 
 The loss-of-precision case is the rounding case analysed above: exactly one rounding error.
 
-The overflow case was introduced in [浮点数的表示 › 上溢](https://gucarpenter.github.io/blog/floating-point-representation/); combining it with the rounding modes gives a sharper example. Three representative inputs go into FP32→FP16:
+The overflow case was introduced in [Floating-Point Representation › Overflow](/blog/floating-point-representation/#overflow); combining it with the rounding modes gives a sharper example. Three representative inputs go into FP32→FP16:
 
 | Input | RNE | RNA | RTP | RTN | RTZ |
 | --- | --- | --- | --- | --- | --- |
@@ -122,7 +122,7 @@ The overflow case was introduced in [浮点数的表示 › 上溢](https://guca
 
 Why 65520 is the special value: the last binade of FP16 is $[2^{15}, 2^{16})$ with spacing $ulp=2^{15-10}=32$, so the largest finite value is 65504, the next grid point is 65536, and the midpoint between them is 65520. Just below it every mode except RTP rounds normally to 65504, and RTP rounds up to infinity. At exactly 65520 only RTN, rounding down, and RTZ, rounding toward zero, come back to 65504. For -65520 the same holds with signs reversed: only RTP and RTZ reach -65504.[^754-overflow]
 
-The underflow case also appeared in [浮点数的表示 › 下溢](https://gucarpenter.github.io/blog/floating-point-representation/) and is the obscure one of the three. The smallest positive normal FP16 number is $2^{-14}\approx 6.10\times10^{-5}$ while the smallest positive normal FP32 number reaches $2^{-126}\approx 1.18\times10^{-38}$, so a value such as $1.0\times10^{-5}$ is normal in FP32 and can only be subnormal in FP16. FP16 has $E_{\min}=-14$ and $n=10$, so the subnormal spacing is $2^{-24}=5.9604645\times10^{-8}$. Dividing the input $10^{-5}$ by it gives
+The underflow case also appeared in [Floating-Point Representation › Underflow](/blog/floating-point-representation/#underflow) and is the obscure one of the three. The smallest positive normal FP16 number is $2^{-14}\approx 6.10\times10^{-5}$ while the smallest positive normal FP32 number reaches $2^{-126}\approx 1.18\times10^{-38}$, so a value such as $1.0\times10^{-5}$ is normal in FP32 and can only be subnormal in FP16. FP16 has $E_{\min}=-14$ and $n=10$, so the subnormal spacing is $2^{-24}=5.9604645\times10^{-8}$. Dividing the input $10^{-5}$ by it gives
 
 $$
 \frac{10^{-5}}{2^{-24}} = 167.77216 ,

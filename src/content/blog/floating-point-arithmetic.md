@@ -10,7 +10,7 @@ tags:
 lang: "en"
 ---
 
-IEEE 754 specifies [浮点数的表示](https://gucarpenter.github.io/blog/floating-point-representation/) and [浮点数的舍入和转换](https://gucarpenter.github.io/blog/floating-point-rounding-and-conversion/), and it also specifies arithmetic on floating-point numbers. The standard makes only six operations mandatory; the rest are recommendations[^754-ops], and real implementations often depart from them for speed[^cuda-dev].
+IEEE 754 specifies [Floating-Point Representation](/blog/floating-point-representation/) and [Floating-Point Rounding and Conversion](/blog/floating-point-rounding-and-conversion/), and it also specifies arithmetic on floating-point numbers. The standard makes only six operations mandatory; the rest are recommendations[^754-ops], and real implementations often depart from them for speed[^cuda-dev].
 
 ## The Operation Contract
 
@@ -163,7 +163,7 @@ $$
 
 Steps ① and ⑤ do not round (products are exact in fixed point, and so is the sum), ④ is the only truncation and ⑥ the only floating-point rounding. In ② the accumulator $c$ enters as the $L$-th term only, aligned and truncated like the $L$ products, so $L+1$ terms are truncated — the $(L+1)$ in the error bound comes from here.
 
-Notation follows [浮点数的表示](https://gucarpenter.github.io/blog/floating-point-representation/): $\operatorname{Sig}(x)=M\in[2^n,2^{n+1})$ is the signed integer significand including the hidden leading 1, $Q_F=2^{-F}\mathbb{Z}$, and the quantization step is $\operatorname{quantum}=2^{e_{\max}-F}$.
+Notation follows [Floating-Point Representation](/blog/floating-point-representation/): $\operatorname{Sig}(x)=M\in[2^n,2^{n+1})$ is the signed integer significand including the hidden leading 1, $Q_F=2^{-F}\mathbb{Z}$, and the quantization step is $\operatorname{quantum}=2^{e_{\max}-F}$.
 
 Three points differ from an IEEE dot product:
 
