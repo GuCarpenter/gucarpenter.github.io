@@ -18,7 +18,7 @@ const projectsHref = localizePath("/projects", lang);
 const aboutHref = localizePath("/about", lang);
 ---
 
-<header class="sticky top-0 z-50 bg-white/90 dark:bg-dark/90 backdrop-blur-md border-b border-gray-100 dark:border-dark-border">
+<header class="sticky top-0 z-50 bg-canvas/90 backdrop-blur-md border-b border-line">
   <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex justify-between items-center h-20">
       <a href={homeHref} class="flex-shrink-0 flex items-center gap-4 group">
@@ -27,7 +27,7 @@ const aboutHref = localizePath("/about", lang);
           alt="Logo"
           class="w-10 h-10 rounded-md transition-transform group-hover:scale-105"
         />
-        <span class="font-bold text-2xl tracking-tight group-hover:text-primary transition-colors text-slate-900 dark:text-slate-100">
+        <span class="font-bold text-2xl tracking-tight group-hover:text-link transition-colors text-heading">
           {t("site.title")}
         </span>
       </a>
@@ -36,19 +36,19 @@ const aboutHref = localizePath("/about", lang);
       <div class="hidden md:flex items-center space-x-6">
         <HeaderLink
           href={blogHref}
-          class="nav-item text-lg text-slate-600 dark:text-slate-300 hover:text-primary transition-colors font-medium"
+          class="nav-item text-lg text-copy hover:text-link transition-colors font-medium"
         >
           {t("nav.blogs")}
         </HeaderLink>
         <HeaderLink
           href={projectsHref}
-          class="nav-item text-lg text-slate-600 dark:text-slate-300 hover:text-primary transition-colors font-medium"
+          class="nav-item text-lg text-copy hover:text-link transition-colors font-medium"
         >
           {t("nav.projects")}
         </HeaderLink>
         <HeaderLink
           href={aboutHref}
-          class="nav-item text-lg text-slate-600 dark:text-slate-300 hover:text-primary transition-colors font-medium"
+          class="nav-item text-lg text-copy hover:text-link transition-colors font-medium"
         >
           {t("nav.about")}
         </HeaderLink>
@@ -59,12 +59,12 @@ const aboutHref = localizePath("/about", lang);
             id="search-input"
             type="text"
             placeholder={t("nav.search.placeholder")}
-            class="pl-8 pr-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 border-none text-sm text-slate-700 dark:text-slate-200 focus:ring-2 focus:ring-sky-500 focus:bg-white dark:focus:bg-dark-surface w-40 focus:w-60 transition-all duration-300 placeholder-slate-400"
+            class="pl-8 pr-3 py-1.5 rounded-full bg-subtle border-none text-sm text-ink focus:ring-2 focus:ring-sky-500 focus:bg-surface w-40 focus:w-60 transition-all duration-300 placeholder-slate-400"
             autocomplete="off"
           />
           <div
             id="search-results"
-            class="absolute top-full right-0 mt-2 w-80 bg-white dark:bg-dark-surface rounded-xl shadow-xl border border-gray-100 dark:border-dark-border overflow-hidden hidden z-50 max-h-96 overflow-y-auto"
+            class="absolute top-full right-0 mt-2 w-80 bg-surface rounded-xl shadow-xl border border-line overflow-hidden hidden z-50 max-h-96 overflow-y-auto"
           ></div>
         </div>
 
@@ -72,14 +72,14 @@ const aboutHref = localizePath("/about", lang);
         <div class="flex items-center space-x-1">
           <a
             href={alternateUrl}
-            class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 focus:outline-none transition-colors font-medium text-sm"
+            class="p-2 rounded-lg hover:bg-subtle text-muted transition-colors font-medium text-sm"
             aria-label={t("nav.langLabel")}
           >
             {t("nav.switchLang")}
           </a>
           <button
             id="theme-toggle"
-            class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 focus:outline-none transition-colors"
+            class="p-2 rounded-lg hover:bg-subtle text-muted transition-colors"
           >
             <i class="far fa-moon !hidden dark:!inline-block"></i>
             <i class="far fa-sun !inline-block dark:!hidden"></i>
@@ -91,7 +91,7 @@ const aboutHref = localizePath("/about", lang);
       <div class="md:hidden flex items-center gap-4">
         <button
           id="mobile-menu-btn"
-          class="p-2 rounded-md text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none"
+          class="p-2 rounded-md text-copy hover:bg-subtle"
         >
           <i class="fas fa-bars text-xl"></i>
         </button>
@@ -102,32 +102,32 @@ const aboutHref = localizePath("/about", lang);
   <!-- Mobile Menu Dropdown -->
   <div
     id="mobile-menu"
-    class="md:hidden hidden bg-white dark:bg-dark-surface border-b border-gray-100 dark:border-dark-border"
+    class="md:hidden hidden bg-surface border-b border-line"
   >
     <div class="px-4 py-4 space-y-4">
       <HeaderLink
         href={blogHref}
-        class="block text-lg text-slate-600 dark:text-slate-300 hover:text-primary transition-colors font-medium"
+        class="block text-lg text-copy hover:text-link transition-colors font-medium"
       >
         {t("nav.blogs")}
       </HeaderLink>
       <HeaderLink
         href={projectsHref}
-        class="block text-lg text-slate-600 dark:text-slate-300 hover:text-primary transition-colors font-medium"
+        class="block text-lg text-copy hover:text-link transition-colors font-medium"
       >
         {t("nav.projects")}
       </HeaderLink>
       <HeaderLink
         href={aboutHref}
-        class="block text-lg text-slate-600 dark:text-slate-300 hover:text-primary transition-colors font-medium"
+        class="block text-lg text-copy hover:text-link transition-colors font-medium"
       >
         {t("nav.about")}
       </HeaderLink>
 
-      <div class="border-t border-gray-100 dark:border-dark-border pt-4 flex items-center justify-between">
+      <div class="border-t border-line pt-4 flex items-center justify-between">
         <a
           href={alternateUrl}
-          class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 focus:outline-none transition-colors font-medium text-sm flex items-center gap-2"
+          class="p-2 rounded-lg hover:bg-subtle text-muted transition-colors font-medium text-sm flex items-center gap-2"
           aria-label={t("nav.langLabel")}
         >
           <i class="fas fa-language text-lg"></i>
@@ -136,7 +136,7 @@ const aboutHref = localizePath("/about", lang);
 
         <button
           id="mobile-theme-toggle"
-          class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 focus:outline-none transition-colors flex items-center gap-2"
+          class="p-2 rounded-lg hover:bg-subtle text-muted transition-colors flex items-center gap-2"
         >
           <div class="dark:hidden flex items-center gap-2">
             <i class="far fa-moon"></i>
@@ -231,9 +231,9 @@ const aboutHref = localizePath("/about", lang);
           searchResults.innerHTML = results
             .map(
               (post: any) => `
-                  <a href="${post.url}" class="block p-4 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors border-b border-gray-100 dark:border-dark-border last:border-0">
-                      <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 mb-1">${post.meta?.title ?? ""}</h4>
-                      <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">${post.excerpt}</p>
+                  <a href="${post.url}" class="block p-4 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors border-b border-line last:border-0">
+                      <h4 class="font-bold text-sm text-heading mb-1">${post.meta?.title ?? ""}</h4>
+                      <p class="text-xs text-muted line-clamp-2">${post.excerpt}</p>
                   </a>
               `,
             )
@@ -241,7 +241,7 @@ const aboutHref = localizePath("/about", lang);
           searchResults.classList.remove("hidden");
         } else {
           searchResults.innerHTML = `
-                  <div class="p-4 text-sm text-slate-500 dark:text-slate-400 text-center">
+                  <div class="p-4 text-sm text-muted text-center">
                       ${currentLang === "zh" ? "未找到结果" : "No results found"}
                   </div>
               `;

@@ -1,0 +1,34 @@
+/* Semantic utilities (bg-canvas, text-heading, border-line, etc.). */
+@theme {
+  --font-sans: "Noto Sans", "Noto Sans SC", sans-serif;
+  --color-canvas: var(--color-white);
+  --color-surface: var(--color-white);
+  --color-subtle: var(--color-slate-100);
+  --color-line: var(--color-slate-200);
+  --color-heading: var(--color-slate-900);
+  --color-ink: var(--color-slate-800);
+  --color-copy: var(--color-slate-600);
+  --color-muted: var(--color-slate-600);
+  --color-link: var(--color-sky-700);
+  --color-link-hover: var(--color-sky-800);
+  --color-tint: var(--color-sky-50);
+  --color-tint-hover: var(--color-sky-100);
+  --color-accent: var(--color-sky-500);
+  --radius-panel: 1rem;
+}
+
+.dark {
+  color-scheme: dark;
+  --color-canvas: var(--color-slate-950);
+  --color-surface: var(--color-slate-900);
+  --color-subtle: var(--color-slate-800);
+  --color-line: var(--color-slate-800);
+  --color-heading: var(--color-slate-100);
+  --color-ink: var(--color-slate-200);
+  --color-copy: var(--color-slate-300);
+  --color-muted: var(--color-slate-400);
+  --color-link: var(--color-sky-400);
+  --color-link-hover: var(--color-sky-300);
+  --color-tint: color-mix(in srgb, var(--color-sky-900) 25%, transparent);
+  --color-tint-hover: color-mix(in srgb, var(--color-sky-900) 50%, transparent);
+}

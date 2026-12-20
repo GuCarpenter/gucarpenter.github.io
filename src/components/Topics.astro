@@ -1,4 +1,5 @@
 ---
+import TagLink from "./ui/TagLink.astro";
 import { getCollection } from "astro:content";
 import { useTranslations, localizePath, type Lang } from "../i18n/utils";
 
@@ -47,18 +48,13 @@ const allTopics = Array.from(allTopicsMap.values()).sort((a, b) =>
 const blogHref = localizePath("/blog", lang);
 ---
 
-<div class="bg-white dark:bg-dark-surface p-6 rounded-2xl border border-gray-100 dark:border-dark-border">
-  <h3 class="font-bold text-lg mb-4 text-slate-900 dark:text-slate-100">
+<div class="panel">
+  <h3 class="font-bold text-lg mb-4 text-heading">
     {t("widget.topics")}
   </h3>
   <div class="flex flex-wrap gap-2">
     {allTopics.map((topic) => (
-      <a
-        href={`${blogHref}/topics/${topic.slug}`}
-        class="px-3 py-1 rounded-lg bg-gray-50 dark:bg-slate-800 hover:bg-gray-100 dark:hover:bg-slate-700 text-sm transition-colors border border-transparent dark:border-slate-700 text-slate-700 dark:text-slate-300"
-      >
-        {topic.name}
-      </a>
+      <TagLink href={`${blogHref}/topics/${topic.slug}`} label={topic.name} />
     ))}
   </div>
 </div>

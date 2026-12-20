@@ -14,9 +14,9 @@ const aboutHref = localizePath("/about", lang);
 const rssHref = lang === "zh" ? "/zh/rss.xml" : "/rss.xml";
 ---
 
-<div class="bg-white dark:bg-dark-surface p-6 rounded-2xl border border-gray-100 dark:border-dark-border">
-  <h3 class="font-bold text-lg mb-4 text-slate-900 dark:text-slate-100">
-    <a href={aboutHref} class="hover:text-primary transition-colors">
+<div class="panel">
+  <h3 class="font-bold text-lg mb-4 text-heading">
+    <a href={aboutHref} class="hover:text-link transition-colors">
       {t("widget.about")}
     </a>
   </h3>
@@ -25,15 +25,15 @@ const rssHref = lang === "zh" ? "/zh/rss.xml" : "/rss.xml";
       <Image src={guIcon} alt="Profile" class="w-full h-full object-cover" />
     </div>
     <div>
-      <p class="font-medium text-slate-900 dark:text-slate-100">
+      <p class="font-medium text-heading">
         {t("site.name")}
       </p>
-      <p class="text-sm text-slate-500 dark:text-slate-400">
+      <p class="text-sm text-muted">
         {t("widget.role")}
       </p>
     </div>
   </div>
-  <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+  <p class="text-sm text-copy leading-relaxed mb-4">
     {t("widget.tagline")}
   </p>
   <div class="flex gap-4 justify-start">

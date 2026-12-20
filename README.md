@@ -2,6 +2,8 @@
 
 A personal digital garden and blog built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com).
 
+See the [design system](DESIGN.md) for theme tokens, typography, and reusable UI patterns.
+
 ## 🌟 Features
 
 - **Bilingual Support (EN/ZH)**: Seamless client-side language toggling with persistent preference.
@@ -27,7 +29,7 @@ A personal digital garden and blog built with [Astro](https://astro.build) and [
 │   ├── styles/        # Global styles and Tailwind configuration
 │   └── utils/         # Utility functions (reading time, etc.)
 ├── astro.config.mjs   # Astro configuration
-└── tailwind.config.mjs # Tailwind CSS configuration
+└── DESIGN.md           # Design tokens, UI patterns, and review checklist
 ```
 
 ## 🛠️ Tech Stack

@@ -1,0 +1,54 @@
+@layer components {
+  .page-title {
+    @apply text-3xl sm:text-4xl leading-tight font-extrabold tracking-tight text-heading;
+    overflow-wrap: anywhere;
+  }
+
+  .entry-title {
+    @apply text-2xl font-bold text-heading transition-colors group-hover:text-link;
+    overflow-wrap: anywhere;
+  }
+
+  .entry-meta {
+    @apply flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted;
+  }
+
+  .panel {
+    @apply rounded-panel border border-line bg-surface p-6;
+  }
+
+  .tag-link {
+    @apply inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium text-link bg-tint hover:bg-tint-hover transition-colors;
+    overflow-wrap: anywhere;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center rounded-lg border border-line bg-surface px-4 py-2 font-medium text-ink transition-colors;
+    @apply disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn:not(:disabled) {
+    @apply cursor-pointer hover:border-link hover:text-link;
+  }
+
+  .btn-primary {
+    @apply bg-link text-canvas;
+  }
+
+  .btn-primary:not(:disabled):hover {
+    @apply bg-link-hover text-canvas;
+  }
+
+  .nav-item {
+    @apply relative py-2 transition-colors duration-200;
+  }
+
+  .nav-item::after {
+    @apply absolute bottom-0 left-0 w-0 h-0.5 bg-accent transition-all duration-300;
+    content: "";
+  }
+
+  .nav-item:hover::after {
+    @apply w-full;
+  }
+}

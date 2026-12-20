@@ -131,13 +131,13 @@ const skills = [
 
 <Layout title={t("about.title")} lang={lang}>
   <header class="mb-10">
-    <h1 class="text-4xl font-extrabold tracking-tight mb-6 text-slate-900 dark:text-slate-100">
+    <h1 class="page-title mb-6">
       {t("about.heading")}
     </h1>
   </header>
 
-  <div class="prose prose-lg dark:prose-invert mb-10 text-slate-600 dark:text-slate-300">
-    <p class="lead text-xl font-medium text-slate-800 dark:text-slate-200">
+  <div class="prose prose-lg dark:prose-invert mb-10 text-copy">
+    <p class="lead text-xl font-medium text-ink">
       {t("about.p1")}
     </p>
     <p>{t("about.p2")}</p>
@@ -155,12 +155,12 @@ const skills = [
 
   <!-- Tech Stack Grid -->
   <div class="mt-16">
-    <h3 class="text-2xl font-bold text-slate-900 dark:text-slate-100 mb-6">
+    <h3 class="text-2xl font-bold text-heading mb-6">
       {t("about.techStack")}
     </h3>
     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
       {skills.map((skill) => (
-        <div class="flex flex-col items-center justify-center p-4 bg-white dark:bg-dark-surface border border-gray-100 dark:border-dark-border rounded-xl hover:shadow-md transition-all">
+        <div class="flex flex-col items-center justify-center p-4 bg-surface border border-line rounded-xl hover:shadow-md transition-all">
           {skill.iconClass ? (
             <i class={skill.iconClass} />
           ) : (
@@ -187,10 +187,10 @@ const skills = [
               )}
             </svg>
           )}
-          <span class="font-medium text-slate-700 dark:text-slate-200 text-sm text-center">
+          <span class="font-medium text-ink text-sm text-center">
             {skill.name}
           </span>
-          <div class="w-full bg-slate-100 dark:bg-slate-800 h-1.5 mt-3 rounded-full overflow-hidden">
+          <div class="w-full bg-subtle h-1.5 mt-3 rounded-full overflow-hidden">
             <div class={skill.barClass} style={`width: ${skill.width}%`} />
           </div>
           <span class="text-[10px] text-slate-400 mt-1 uppercase tracking-wider font-semibold">
